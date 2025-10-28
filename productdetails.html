@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="product_details_title">Product Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/details.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand w-50" href="index.html">
+                <img src="images/logoGp.png" alt="Green Power Logo" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main"
+                aria-controls="main" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="main">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item mx-lg-2">
+                        <a class="nav-link fw-bold" data-key="nav_home" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item mx-lg-2">
+                        <a class="nav-link fw-bold" data-key="nav_products" href="products.html">Products</a>
+                    </li>
+                    <li class="nav-item mx-lg-2">
+                        <a class="nav-link fw-bold" data-key="nav_about" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item mx-lg-2 dropdown">
+                        <a class="nav-link fw-bold dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" data-key="nav_lang">Language</a>
+                        <ul class="dropdown-menu text-end">
+                            <li><a class="dropdown-item fw-bold" href="#"
+                                    onclick="setLanguageAndReload('ar')">Arabic</a></li>
+                            <li><a class="dropdown-item fw-bold" href="#"
+                                    onclick="setLanguageAndReload('en')">English</a></li>
+                            <li><a class="dropdown-item fw-bold" href="#"
+                                    onclick="setLanguageAndReload('it')">Italian</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!--end Navbar-->
+
+    <div class="container my-5 product-details-container">
+        <a href="../products.html" id="back-link" class="btn btn-outline-success text-white mb-2 mt-5 fw-bold"
+            data-key="back_to_products">
+            ← Back to Products
+        </a>
+
+        <div class="card shadow-lg p-4 detail-card">
+            <div class="row g-4">
+
+                <div class="col-lg-6">
+                    <div class="main-image-container mb-3 text-center">
+                        <img id="product-main-image" src="" class="img-fluid rounded product-main-image shadow-sm"
+                            alt="Main Product Image">
+                    </div>
+                    <div id="extra-images-container" class="d-flex flex-wrap justify-content-center gap-2">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card-body p-0">
+                        <h1 class="card-title display-5 fw-bold mb-3" id="product-name"></h1>
+                        <hr>
+
+                        <h4 class="mt-4 mb-2 fw-bold" data-key="description_title">Description:</h4>
+                        <p class="card-text lead" id="product-description"></p>
+
+                        <div class="mt-4">
+                            <span class="badge bg-success fs-6 fw-bold me-2" data-key="category_label">Category:</span>
+                            <span class="fs-6" id="product-category"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <h3 class="mt-5 mb-4 text-center fw-bold" data-key="similar_products_title">Similar Products</h3>
+        <div class="row g-4 listProduct">
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body text-center p-0">
+                    <img id="modal-image" src="" class="img-fluid rounded" alt="Enlarged Product Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- start footer -->
+    <section class="footer-modern container-fluid">
+        <footer class="container">
+            <div class="row text-center text-lg-start align-items-center">
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <img src="images/logoGp.png" class="footer-logo" alt="Logo" />
+                </div>
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h5>Useful Links</h5>
+                    <p><a href="index.html#servicee">Our Services</a></p>
+                    <p><a href="products.html">Products</a></p>
+                    <p><a href="about.html">Why Us</a></p>
+                    <p><a href="about.html#fcontact">Contact Us</a></p>
+                </div>
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h5>Contact Info</h5>
+                    <p>
+                        <i class="fa-solid fa-location-dot me-2 text-primary"></i>
+                        <a target="_blank" href="https://maps.app.goo.gl/emNY1JbSZJqqjUKy9">Location</a>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-phone me-2 text-success"></i>
+                        <a target="_blank" href="tel:+201103009403">+201103009403 </a>
+                    </p>
+                    <p>
+                        <i class="fa-solid fa-envelope me-2 text-danger"></i>
+                        <a target="_blank" href="mailto:contact@greenpower-eg.com">E-mail</a>
+                    </p>
+                </div>
+                <div class="col-lg-3 mb-4 mb-lg-0">
+                    <h5>Social Media</h5>
+                    <div class="footer-social">
+                        <a href="https://www.facebook.com/profile.php?id=61576598957713" target="_blank"><i
+                                class="fa-brands fa-square-facebook"></i></a>
+                        <a href="https://wa.me/201103009403" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/greenpower02025?igsh=MTZrczRxcDAyaTdyeg==" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/green-power-eg/" target="_blank"><i
+                                class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="text-center">
+                <small class="text-muted">© 2025 Green Power. All rights reserved.</small>
+                <small class="text-muted d-block mt-1">Designed & Developed by <strong>Hamdy Amin</strong></small>
+            </div>
+        </footer>
+    </section>
+    <!-- end footer -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="/js/index.js"></script>
+</body>
+
+</html>

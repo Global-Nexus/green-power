@@ -1,0 +1,51 @@
+.product-details-container {
+    padding-top: 20px;
+}
+
+.detail-card {
+    border: none;
+    border-radius: 18px;
+    background-color: #fff;
+}
+
+.product-main-image {
+    max-height: 350px;
+    width: auto; 
+    object-fit: contain;
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 12px !important;
+}
+
+.extra-image-thumb {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+    border-radius: 8px;
+}
+
+.extra-image-thumb:hover {
+    border-color: #1a4d2e;
+}
+
+#product-name {
+    color: #1a4d2e;
+}
+
+#modal-image {
+    max-height: 80vh;
+    object-fit: contain;
+}
+
+.btn-outline-success {
+    color: #1a4d2e;
+    border-color: #1a4d2e;
+}
+
+.btn-outline-success:hover {
+    background-color: #1a4d2e;
+    color: white;
+}
